@@ -5,6 +5,7 @@ import Projects from "./components/Projects";
 import ProfilePage from "./components/Profile";
 import Footer from "./components/Footer";
 import "./App.css"
+
 const App: React.FC = () => {
   return (
     <div>

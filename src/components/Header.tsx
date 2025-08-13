@@ -2,7 +2,7 @@ import React from "react";
 
 const Header: React.FC = () => {
   return (
-    <header className="bg-gradient-to-r from-indigo-500 from-10% via-sky-500 to-emerald-500 to-90% py-6 rounded-md">
+    <header className="bg-gradient-to-r from-indigo-500 from-10% via-sky-500 to-emerald-500 to-90% py-10 rounded-md">
       <div className="container mx-auto px-4 rounded-sm">
         <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="flex items-center">
