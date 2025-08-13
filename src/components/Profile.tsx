@@ -1,65 +1,138 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
-const ProfilePage: React.FC = () => {
-  const userProfile = {
-    name: "Your Name",
-    bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.",
-    location: "London",
-    nationality: "British",
-    availability: true,
-    dateOfBirth: "1990-01-01",
-    email: "your.email@example.com",
-    phone: "+1234567890",
-    address: "123 Street, London, UK",
-    github: "https://github.com/yourgithub",
-    twitter: "https://twitter.com/yourtwitter",
-    linkedin: "https://linkedin.com/in/yourlinkedin",
-    expectedSalary: 50000,
-    ownACar: true,
-    haveDrivingLicense: true,
-    noticePeriod: 30,
-    immigrationStatus: "Citizen",
-    referees: "John Doe, Jane Smith",
-    willingToRelocate: false,
-    languages: ["English", "Spanish"],
-    skills: ["React", "JavaScript", "HTML", "CSS"],
-    imageUrl: "https://www.rollingstone.com/wp-content/uploads/2018/06/rs-tupac-eb46d22a-5043-425a-9981-e93a95a70e65.jpg"
-  };
+interface Profile {
+  name: string;
+  location: string;
+  nationality: string;
+  availability: string;
+  dataOfBirth: string;
+  email: string;
+  phone: string;
+  address: string;
+  github: string;
+  twitter: string;
+  linkedin: string;
+  expectedSalary: string;
+  ownACar: boolean;
+  haveDrivingLicense: boolean;
+  noticePeriod: string;
+  immigrationStatus: string;
+  referees: string;
+  willingToRelocate: boolean;
+  languages: string;
+  skills: string;
+}
+
+const Profile: React.FC = () => {
+  const [profile, setProfile] = useState<Profile | null>(null);
+
+  useEffect(() => {
+    fetch("http://localhost:4000/api/profile/1")
+      .then((res) => res.json())
+      .then((data) => setProfile(data))
+      .catch((err) => console.error("Failed to fetch profile:", err));
+  }, []);
+
+  if (!profile) {
+    return <div className="text-center py-10">Loading...</div>;
+  }
 
   return (
-   
-        <div className="max-w-3xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
-          <div className="px-6 py-8">
-            <div className="text-center">
-              <img src={userProfile.imageUrl} alt="Profile" className="w-32 h-32 rounded-full mx-auto" />
-              <h1 className="text-3xl font-bold text-gray-800 mt-4">{userProfile.name}</h1>
-              <p className="text-lg text-gray-600">{userProfile.location}, {userProfile.nationality}</p>
-            </div>
-            <div className="mt-6">
-              <p className="text-lg text-gray-700">{userProfile.bio}</p>
-            </div>
-            <div className="mt-6">
-              <p><strong>Email:</strong> {userProfile.email}</p>
-              <p><strong>Phone:</strong> {userProfile.phone}</p>
-              <p><strong>Address:</strong> {userProfile.address}</p>
-              <p><strong>Github:</strong> <a href={userProfile.github} target="_blank" rel="noopener noreferrer">{userProfile.github}</a></p>
-              <p><strong>Twitter:</strong> <a href={userProfile.twitter} target="_blank" rel="noopener noreferrer">{userProfile.twitter}</a></p>
-              <p><strong>LinkedIn:</strong> <a href={userProfile.linkedin} target="_blank" rel="noopener noreferrer">{userProfile.linkedin}</a></p>
-            </div>
-            <div className="mt-6">
-              <p><strong>Expected Salary:</strong> {userProfile.expectedSalary}</p>
-              <p><strong>Own a Car:</strong> {userProfile.ownACar ? "Yes" : "No"}</p>
-              <p><strong>Driving License:</strong> {userProfile.haveDrivingLicense ? "Yes" : "No"}</p>
-              <p><strong>Notice Period:</strong> {userProfile.noticePeriod} days</p>
-              <p><strong>Immigration Status:</strong> {userProfile.immigrationStatus}</p>
-              <p><strong>Referees:</strong> {userProfile.referees}</p>
-              <p><strong>Willing to Relocate:</strong> {userProfile.willingToRelocate ? "Yes" : "No"}</p>
-              <p><strong>Languages:</strong> {userProfile.languages.join(", ")}</p>
-              <p><strong>Skills:</strong> {userProfile.skills.join(", ")}</p>
-            </div>
-          </div>
+    <div className="min-h-screen bg-white text-black flex flex-col items-center justify-center px-4">
+      <div className="text-center max-w-xl w-full">
+        {/* Profile image */}
+        <img
+          src="/your-profile.jpg" // Replace with your actual image path
+          alt="Profile"
+          className="w-32 h-32 rounded-full mx-auto mb-4"
+        />
+
+        {/* Name and location */}
+        <h1 className="text-3xl font-bold">{profile.name}</h1>
+        <p className="text-gray-600">{profile.location}</p>
+
+        {/* Divider */}
+        <div className="border-t my-4 border-gray-300" />
+
+        {/* Optional short intro */}
+        <p className="text-sm text-gray-700 mb-6">
+          Open to new opportunities in software development.
+        </p>
+
+        {/* Details */}
+        <div className="text-left text-sm space-y-2">
+          <p>
+            <strong>Email:</strong> {profile.email}
+          </p>
+          <p>
+            <strong>Phone:</strong> {profile.phone}
+          </p>
+          <p>
+            <strong>Address:</strong> {profile.address}
+          </p>
+          <p>
+            <strong>GitHub:</strong>{" "}
+            <a href={profile.github} className="text-blue-500">
+              {profile.github}
+            </a>
+          </p>
+          <p>
+            <strong>Twitter:</strong> {profile.twitter}
+          </p>
+          <p>
+            <strong>LinkedIn:</strong>{" "}
+            <a href={profile.linkedin} className="text-blue-500">
+              {profile.linkedin}
+              <hr className="my-4 border-gray-300" />
+            </a>
+          </p>
+          <p>
+            <strong>Nationality:</strong> {profile.nationality}
+          </p>
+          <p>
+            <strong>Date of Birth:</strong> {profile.dataOfBirth}
+          </p>
+          <p>
+            <strong>Availability:</strong> {profile.availability}
+          </p>
+          <p>
+            <strong>Expected Salary:</strong> {profile.expectedSalary}
+          </p>
+          <p>
+            <strong>Own a Car:</strong> {profile.ownACar ? "Yes" : "No"}
+          </p>
+          <p>
+            <strong>Have Driver's License:</strong>{" "}
+            {profile.haveDrivingLicense ? "Yes" : "No"}
+          </p>
+          <p>
+            <strong>Notice Period:</strong> {profile.noticePeriod}
+          </p>
+          <p>
+            <strong>Immigration Status:</strong> {profile.immigrationStatus}
+          </p>
+          <p>
+            <strong>Referees:</strong> {profile.referees}
+          </p>
+          <p>
+            <strong>Willing to Relocate:</strong>{" "}
+            {profile.willingToRelocate ? "Yes" : "No"}
+          </p>
+          <p>
+            <strong>Languages:</strong> {profile.languages}
+          </p>
+          <p>
+            <strong>Skills:</strong> {profile.skills}
+          </p>
         </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="text-sm text-gray-500 mt-10">
+        © 2025 Abdifetah Ali. All rights reserved. Long live Palestine.
+      </footer>
+    </div>
   );
 };
 
-export default ProfilePage;
+export default Profile;
